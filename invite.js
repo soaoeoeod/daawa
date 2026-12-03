@@ -36,8 +36,8 @@
     const h12 = h % 12 || 12;
     return dg(`${h12}:${String(mi).padStart(2, '0')}`) + ' ' + part;
   }
-  // custom occasions from the app arrive as k:'other' with their own name in `kt`
-  const occTitle = () => (D.k === 'other' && D.kt) || (Occasions[D.k] || {}).title || 'دعوة';
+  // `kt` carries a custom occasion name, or the feminine title (e.g. استقبال مولودة)
+  const occTitle = () => D.kt || (Occasions[D.k] || {}).title || 'دعوة';
   const evDate = e => new Date(`${e.d}T${e.tm || '00:00'}:00${D.z || '+04:00'}`);
 
   /* ---------- icons ---------- */
@@ -272,6 +272,19 @@
   function loadCfg() {
     return cfgP || (cfgP = fetch('config.json', { cache: 'no-store' }).then(r => r.json()).catch(() => ({})));
   }
+  async function loadCard(id, key) {
+    const fb = (await loadCfg()).firebase || {};
+    if (!fb.projectId || !fb.apiKey) throw new Error('nocfg');
+    const base = `https://firestore.googleapis.com/v1/projects/${fb.projectId}/databases/(default)/documents/cards/${encodeURIComponent(id)}`;
+    const get = async u => { const r = await fetch(`${u}?key=${fb.apiKey}`); if (!r.ok) throw new Error('http' + r.status); return (await r.json()).fields || {}; };
+    const [card, gst] = await Promise.all([get(base), key ? get(`${base}/guests/${encodeURIComponent(key)}`).catch(() => null) : null]);
+    const d = JSON.parse(card.p.stringValue);
+    if (gst) {
+      const s = k => (gst[k] && gst[k].stringValue) || '';
+      Object.assign(d, { g: s('g'), ga: s('ga'), gk: s('gk'), gc: +((gst.gc && gst.gc.integerValue) || 0) });
+    }
+    return d;
+  }
   function setupRsvp(evs) {
     const card = $('#rsvpCard'); if (!card) return;
     const key = 'rsvp:' + D.id;
@@ -333,8 +346,16 @@
 
   /* ---------- main ---------- */
   async function main() {
-    try { D = await Codec.decode(location.hash); } catch (e) {
-      document.body.innerHTML = '<p class="fail">يرجى تحديث المتصفح لفتح الدعوة</p>'; return;
+    const qs = new URLSearchParams(location.search);
+    if (qs.get('c')) {
+      // short link: read the invite (and this guest's details) from Firebase
+      try { D = await loadCard(qs.get('c'), qs.get('g')); } catch (e) {
+        document.body.innerHTML = '<p class="fail">تعذّر تحميل الدعوة، تأكد من الاتصال بالإنترنت ثم أعد فتح الرابط</p>'; return;
+      }
+    } else {
+      try { D = await Codec.decode(location.hash); } catch (e) {
+        document.body.innerHTML = '<p class="fail">يرجى تحديث المتصفح لفتح الدعوة</p>'; return;
+      }
     }
     D = D || DEMO;
     T = Themes[D.t] || Themes.pearl;
