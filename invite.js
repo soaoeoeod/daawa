@@ -36,6 +36,8 @@
     const h12 = h % 12 || 12;
     return dg(`${h12}:${String(mi).padStart(2, '0')}`) + ' ' + part;
   }
+  // custom occasions from the app arrive as k:'other' with their own name in `kt`
+  const occTitle = () => (D.k === 'other' && D.kt) || (Occasions[D.k] || {}).title || 'دعوة';
   const evDate = e => new Date(`${e.d}T${e.tm || '00:00'}:00${D.z || '+04:00'}`);
 
   /* ---------- icons ---------- */
@@ -125,7 +127,7 @@
       <div class="art-wrap ${T.bloom}">${T.hero()}</div>
       <div class="hero-text">
         ${D.b ? `<div class="h-bism rv" ${d()}>بسم الله الرحمن الرحيم</div>` : ''}
-        ${D.ay ? `<div class="h-ayah rv" ${d()}>﴿${esc(D.ay)}﴾</div>` : ''}
+        ${D.ay ? (D.ap ? `<div class="h-ayah plain rv" ${d()}>«${esc(D.ay)}»</div>` : `<div class="h-ayah rv" ${d()}>﴿${esc(D.ay)}﴾</div>`) : ''}
         ${D.m ? `<div class="h-intro rv" ${d()}>${nl(D.m)}</div>` : ''}
         <div class="h-names rv" ${d()}>
           <span>${esc(D.n1 || '')}</span>
@@ -145,7 +147,7 @@
   function calLink(e) {
     const s = evDate(e), en = e.te ? new Date(`${e.d}T${e.te}:00${D.z || '+04:00'}`) : new Date(s.getTime() + 3 * 3600e3);
     const f = x => x.toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
-    const title = ((Occasions[D.k] || {}).title || 'دعوة') + ' ' + [D.n1, D.n2].filter(Boolean).join(' و');
+    const title = occTitle() + ' ' + [D.n1, D.n2].filter(Boolean).join(' و');
     return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${f(s)}/${f(en)}&location=${encodeURIComponent([e.p, e.ad].filter(Boolean).join(' - '))}`;
   }
   function eventsHtml(evs) {
@@ -347,7 +349,7 @@
     st.setProperty('--f-body', `'${F.body}', 'Amiri', system-ui, sans-serif`);
     if (E.bow) { st.setProperty('--rib', E.bow[1]); st.setProperty('--rib2', E.bow[0]); }
     app.className = 'th-' + (D.t || 'pearl') + (v.gold ? ' gold' : '');
-    document.title = [(Occasions[D.k] || {}).title, D.n1, D.n2].filter(Boolean).join(' • ');
+    document.title = [occTitle(), D.n1, D.n2].filter(Boolean).join(' • ');
 
     const evs = visibleEvents();
     app.innerHTML = heroHtml(evs) + `<main class="content">${countdownHtml(evs)}${eventsHtml(evs)}${programHtml()}${detailsHtml()}${rsvpHtml(evs)}${closingHtml()}</main><canvas id="fx"></canvas>` + (D._skip ? '' : envelopeHtml());
