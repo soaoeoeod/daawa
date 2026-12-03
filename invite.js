@@ -11,19 +11,19 @@
     ev: [{ l: 'حفل الرجال', a: 'm', d: '2027-03-12', tm: '19:30', p: 'قاعة الفرح', ad: 'مسقط — الخوض', mp: 'https://maps.google.com/?q=Muscat' },
          { l: 'حفل النساء', a: 'w', d: '2027-03-13', tm: '20:00', te: '23:59', p: 'قاعة الياسمين', ad: 'مسقط — العذيبة', mp: 'https://maps.google.com/?q=Muscat' }],
     pr: [{ tm: '19:30', x: 'الاستقبال' }, { tm: '20:30', x: 'الزفّة' }, { tm: '21:30', x: 'العشاء' }],
-    dc: 'الزي العماني الرسمي', nt: 'نعتذر عن اصطحاب الأطفال', rs: 1, cd: 1, hj: 1, dg: 'a', gc: 2, _pv: 1
+    dc: 'الزي العماني الرسمي', nt: 'نعتذر عن اصطحاب الأطفال', rs: 1, cd: 1, hj: 1, dg: 'l', gc: 2, _pv: 1
   };
 
   /* ---------- formatting ---------- */
-  const AR = '٠١٢٣٤٥٦٧٨٩';
-  const dg = s => (D.dg === 'l' ? String(s) : String(s).replace(/\d/g, d => AR[d]));
+  // Numbers are always shown in English digits (0-9), whatever older invites saved in `dg`.
+  const dg = s => String(s);
   function dateParts(iso) {
     if (!iso) return null;
     const [y, m, d] = iso.split('-').map(Number);
     const dt = new Date(Date.UTC(y, m - 1, d, 12));
     const f = (loc, o) => { try { return new Intl.DateTimeFormat(loc, Object.assign({ timeZone: 'UTC' }, o)).format(dt); } catch (e) { return ''; } };
     return {
-      day: f('ar-OM', { weekday: 'long' }),
+      day: f('ar-OM-u-nu-latn', { weekday: 'long' }),
       date: dg(f('ar-OM-u-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' })),
       hijri: dg(f('ar-SA-u-ca-islamic-umalqura-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' })),
       short: dg(`${d}/${m}/${y}`)
@@ -140,7 +140,7 @@
   function countdownHtml(evs) {
     if (!D.cd || !evs.length) return '';
     return `<section class="sec rv"><h2>العدّ التنازلي</h2>${divider}
-      <div class="cd" id="cd">${['ثانية', 'دقيقة', 'ساعة', 'يوم'].map((l, k) => `<div><b data-k="${k}">٠</b><span>${l}</span></div>`).join('')}</div></section>`;
+      <div class="cd" id="cd">${['ثانية', 'دقيقة', 'ساعة', 'يوم'].map((l, k) => `<div><b data-k="${k}">0</b><span>${l}</span></div>`).join('')}</div></section>`;
   }
   function calLink(e) {
     const s = evDate(e), en = e.te ? new Date(`${e.d}T${e.te}:00${D.z || '+04:00'}`) : new Date(s.getTime() + 3 * 3600e3);

@@ -1,6 +1,7 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{background:#111}
 body{font-family:var(--f-body);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+#app{font-family:var(--f-body)} /* theme font vars are set on #app, so apply the body font here too */
 body.locked{overflow:hidden;height:100vh}
 #app{min-height:100vh;background:var(--sec-bg)}
 svg{display:block}

@@ -202,42 +202,42 @@
       hero: heroPearl, bloom: 'emboss', particles: 'petals', music: 'musicbox', glow: false,
       envelope: { base: '#efe7da', flap: '#f6f0e6', flap2: '#e9dfcf', line: 'rgba(160,130,100,.35)', pattern: 'damask', patternColor: '#e2d6c4', closer: 'seal', seal: ['#e3aaa2', '#c4827b', '#a5655f'], sealText: '#f9e4df' },
       vars: { ink: '#5d4037', accent: '#b5776f', soft: '#8d6e63', heroInk: '#5b3f36', secBg: '#f8f2ea', card: '#fffaf4', line: '#e5d5c3', btn: '#b5776f', btnInk: '#fff' },
-      fonts: { names: 'Mirza', title: 'Amiri', body: 'Reem Kufi' }
+      fonts: { names: 'Aref Ruqaa', title: 'IBM Plex Sans Arabic', body: 'IBM Plex Sans Arabic' }
     },
     bordeaux: {
       name: 'عنابي وذهبي', note: 'ظرف داكن يفتح بتوهّج ذهبي',
       hero: heroBordeaux, bloom: 'dim', particles: 'gold', music: 'calm', glow: true,
       envelope: { base: '#3d0b13', flap: '#55121d', flap2: '#47101a', line: 'rgba(230,195,120,.75)', pattern: 'damask', patternColor: '#8a2c3a', closer: 'seal', seal: ['#f4ead9', '#ddcdb4', '#bba98d'], sealText: '#8a6f4e' },
       vars: { ink: '#4a1018', accent: '#9b2232', soft: '#7d5a4f', heroInk: '#f5e7cc', secBg: '#f7f0e6', card: '#fffaf2', line: '#e6d3b8', btn: '#7a1422', btnInk: '#f8ead0', gold: 1 },
-      fonts: { names: 'Amiri', title: 'Amiri', body: 'Reem Kufi' }
+      fonts: { names: 'Aref Ruqaa', title: 'IBM Plex Sans Arabic', body: 'IBM Plex Sans Arabic' }
     },
     sage: {
       name: 'أخضر نباتي بفيونكة', note: 'أوراق الأوكالبتوس وفيونكة وردية',
       hero: heroSage, bloom: 'emboss', particles: 'leaves', music: 'musicbox', glow: false,
       envelope: { base: '#e9e3d6', flap: '#f1ece2', flap2: '#e5ddcd', line: 'rgba(120,130,100,.3)', pattern: 'linen', patternColor: '#d6ccb9', closer: 'bow', bow: ['#f6d3cf', '#e7b3ad', '#d39890'] },
       vars: { ink: '#3f5a3c', accent: '#5f7d5a', soft: '#7c8b76', heroInk: '#3f5a3c', secBg: '#fbf8f3', card: '#ffffff', line: '#dfe6d8', btn: '#56724f', btnInk: '#fff' },
-      fonts: { names: 'Mirza', title: 'Amiri', body: 'Reem Kufi' }
+      fonts: { names: 'Aref Ruqaa', title: 'IBM Plex Sans Arabic', body: 'IBM Plex Sans Arabic' }
     },
     omani: {
       name: 'تراث عماني', note: 'شرفات القلعة ونقوش ذهبية وفوانيس',
       hero: heroOmani, bloom: 'dim', particles: 'gold', music: 'hijaz', glow: true,
       envelope: { base: '#0d3a41', flap: '#12474f', flap2: '#0f3f47', line: 'rgba(217,184,114,.8)', pattern: 'star', patternColor: '#d9b872', closer: 'seal', seal: ['#e6c67e', '#c49a4c', '#9c7535'], sealText: '#5e4317' },
       vars: { ink: '#0d3a41', accent: '#a57d35', soft: '#5d6f6c', heroInk: '#f0dca8', secBg: '#f5eddd', card: '#fffaf0', line: '#e4d3ae', btn: '#0d3a41', btnInk: '#f0dca8', gold: 1 },
-      fonts: { names: 'Reem Kufi', title: 'Amiri', body: 'Reem Kufi' }
+      fonts: { names: 'Aref Ruqaa', title: 'IBM Plex Sans Arabic', body: 'IBM Plex Sans Arabic' }
     },
     night: {
       name: 'ليلة النجوم', note: 'سماء كحلية وهلال ونجوم تلمع',
       hero: heroNight, bloom: 'dim', particles: 'sparkle', music: 'calm', glow: true,
       envelope: { base: '#111d42', flap: '#1a2856', flap2: '#16234c', line: 'rgba(230,214,160,.6)', pattern: 'dots', patternColor: '#c8b56f', closer: 'seal', seal: ['#e9dcae', '#c9b06a', '#9e8642'], sealText: '#4a3c12' },
       vars: { ink: '#1b2754', accent: '#a88a3c', soft: '#5f6688', heroInk: '#f4e8c4', secBg: '#f3f1ea', card: '#ffffff', line: '#dcd8c8', btn: '#1b2754', btnInk: '#f4e8c4', gold: 1 },
-      fonts: { names: 'Amiri', title: 'Amiri', body: 'Reem Kufi' }
+      fonts: { names: 'Aref Ruqaa', title: 'IBM Plex Sans Arabic', body: 'IBM Plex Sans Arabic' }
     },
     blossom: {
       name: 'زهري ناعم', note: 'ألوان باستيل وغيوم وزهور — للمواليد والأفراح',
       hero: heroBlossom, bloom: 'emboss', particles: 'petals2', music: 'musicbox', glow: false,
       envelope: { base: '#f6dbe5', flap: '#fbe7ee', flap2: '#f3d3df', line: 'rgba(200,120,150,.3)', pattern: 'dots', patternColor: '#eab8c9', closer: 'bow', bow: ['#ffffff', '#f1e4ec', '#e2c9d6'] },
       vars: { ink: '#7a4766', accent: '#c46b94', soft: '#9a7a8c', heroInk: '#7a4766', secBg: '#fdf6f9', card: '#ffffff', line: '#f0d9e3', btn: '#c46b94', btnInk: '#fff' },
-      fonts: { names: 'Mirza', title: 'Amiri', body: 'Reem Kufi' }
+      fonts: { names: 'Aref Ruqaa', title: 'IBM Plex Sans Arabic', body: 'IBM Plex Sans Arabic' }
     }
   };
 
