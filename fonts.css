@@ -1,0 +1,8 @@
+/* Bundled fonts (SIL Open Font License — see fonts/OFL-*.txt) */
+@font-face{font-family:'Amiri';src:url(fonts/Amiri-Regular.woff) format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Amiri';src:url(fonts/Amiri-Bold.woff) format('woff');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Mirza';src:url(fonts/Mirza-Regular.woff) format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:'Mirza';src:url(fonts/Mirza-Medium.woff) format('woff');font-weight:500;font-display:swap}
+@font-face{font-family:'Mirza';src:url(fonts/Mirza-SemiBold.woff) format('woff');font-weight:600;font-display:swap}
+@font-face{font-family:'Mirza';src:url(fonts/Mirza-Bold.woff) format('woff');font-weight:700;font-display:swap}
+@font-face{font-family:'Reem Kufi';src:url(fonts/ReemKufi-Variable.woff) format('woff');font-weight:400 700;font-display:swap}
